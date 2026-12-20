@@ -1,0 +1,83 @@
+{
+  "task": "regression",
+  "algorithm": "BraidRidge",
+  "dataset": "synth/mv_gradual",
+  "seed": 1,
+  "status": "ok",
+  "window_size": 1000,
+  "max_instances": null,
+  "metrics": {
+    "rmse": 1.8422650184668967,
+    "mae": 0.94972344956653,
+    "rmae": 0.13480562443829439,
+    "r2": 0.955922716872701,
+    "adjusted_r2": 0.9559217471491989
+  },
+  "hyperparameters": {
+    "initial_forecast": 0.0,
+    "missing_policy": "reject non-finite numeric values",
+    "float_type": "float64",
+    "scale": "past exponential population moments",
+    "scale_warmup": 2,
+    "scale_span": 8192,
+    "scale_variance_epsilon": 1e-12,
+    "clip_z": 2.2,
+    "all_rates": "1/min(observations,span) except ridge",
+    "mean_expert": "prior cumulative mean",
+    "ridge_spans": [
+      256,
+      4096
+    ],
+    "ridge_penalty": 1.0,
+    "ridge_intercept_penalized": true,
+    "ridge_solver": "Cholesky",
+    "ridge_refresh": 32,
+    "ridge_full_refresh_first": 32,
+    "ridge_decay": "1-1/span",
+    "compact_map": "1,z_i,z_i^2-1,z_i*z_j for i>j",
+    "rich_basis": [
+      "z",
+      "z^2-1",
+      "0.7*z*(z^2-1.8)",
+      "1.4*(sign(z)-0.8*z)"
+    ],
+    "rich_bias": 2.0,
+    "rich_main_scale": 1.5,
+    "rich_cross": "all pairs of distinct features, full tensor product",
+    "nlms_rates": [
+      0.35,
+      0.55
+    ],
+    "nlms_denominator_offset": 1.0,
+    "nlms_smoothing_span": 2048,
+    "nlms_readouts": [
+      "fast",
+      "smoothed"
+    ],
+    "initial_parameters": 0.0,
+    "mixture": "inverse powers of discounted squared losses",
+    "mixture_span": 256,
+    "mixture_loss_offset": 1e-20,
+    "mixture_power": 12,
+    "initial_losses": 0.0
+  },
+  "platform": "Windows AMD64",
+  "submission": {
+    "author": "DeltaWeave",
+    "contact_or_repo": "https://github.com/39-Null",
+    "library_versions": {
+      "C++": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r4) 16.1.0",
+      "Python": "3.13.15",
+      "NumPy": "2.5.4"
+    },
+    "dataset_revision": "TechyNilesh/StreamArena@fd168cfa46280bf926e7a657cb54b06e15890ebc:streamarena.synth.catalog",
+    "csv_sha256": "dc43ff68c666196a84bbefbb615c83f2688b962184c94c88ad373e1239298189",
+    "learner_sha256": "04639a19e8adfde9c5b402044ef90141682283bd470312179992b9853f72b73a",
+    "notes": "OpenAI Codex (GPT-6) designed and implemented the learner and ran the local experiments for DeltaWeave (@39-Null). Generated locally with the pinned upstream v2 synthetic catalog, unchanged, not downloaded from the gated Hub. Full stream, predict before update. Times and peak working set cover the single-process C++ replay, including CSV parsing and forecast writes. Offline metric verification is separate."
+  },
+  "n": 500000,
+  "d": 10,
+  "wallclock_s": 5.9013677,
+  "cpu_time_s": 5.625,
+  "peak_rss_mb": 5.767168
+}
