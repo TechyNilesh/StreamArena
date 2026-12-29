@@ -1,0 +1,47 @@
+{
+  "task": "regression",
+  "algorithm": "YihaoResidualRidge",
+  "dataset": "real/grid_carbon_gb",
+  "seed": 1,
+  "status": "ok",
+  "window_size": 1000,
+  "max_instances": null,
+  "metrics": {
+    "rmse": 5.310182406230782,
+    "mae": 3.7417575176094187,
+    "r2": 0.9942130698148606,
+    "adjusted_r2": 0.9942120563632719,
+    "rmae": 0.0651218066859292
+  },
+  "wallclock_s": 6.617717,
+  "cpu_time_s": 6.4375,
+  "peak_rss_mb": 31.656,
+  "hyperparameters": {
+    "difference_count": 5,
+    "scale_history": 256,
+    "scale_floor": 1e-08,
+    "feature_limit": 6.0,
+    "prediction_limit": 6.0,
+    "ridge": 12.0,
+    "half_life": 1536,
+    "refit_period": 16,
+    "second_harmonic": true,
+    "interactions": true
+  },
+  "submission": {
+    "author": "Yihao WANG",
+    "contact_or_repo": "https://github.com/WangYihao-Nik",
+    "library_versions": {
+      "numpy": "2.4.6",
+      "python": "3.14.6"
+    },
+    "dataset_revision": "StreamArena v2 source builder at fd168cfa46280bf926e7a657cb54b06e15890ebc",
+    "notes": "Original row order. No timestamp input. The first lag group supplies the observed anchor. Label feedback is delayed by the forecast horizon.",
+    "rows": 142779,
+    "horizon": 1,
+    "source_csv_sha256": "ae9850bae708691e4ec9d30fb47aa705cd55ae1875ebf4b54b68d86a4432029c",
+    "target_mean_rmse": 69.80480496184168,
+    "target_mean_mae": 57.45782723220878,
+    "persistence_rmse": 7.20717614834369
+  }
+}
