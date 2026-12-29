@@ -1,0 +1,47 @@
+{
+  "task": "regression",
+  "algorithm": "YihaoResidualRidge",
+  "dataset": "real/airquality_pm25_delhi",
+  "seed": 1,
+  "status": "ok",
+  "window_size": 1000,
+  "max_instances": null,
+  "metrics": {
+    "rmse": 7.46608120431506,
+    "mae": 4.491058876928629,
+    "r2": 0.9722489229336935,
+    "adjusted_r2": 0.9722291127090017,
+    "rmae": 0.13591187409267994
+  },
+  "wallclock_s": 1.93418,
+  "cpu_time_s": 1.875,
+  "peak_rss_mb": 31.539,
+  "hyperparameters": {
+    "difference_count": 5,
+    "scale_history": 256,
+    "scale_floor": 1e-08,
+    "feature_limit": 6.0,
+    "prediction_limit": 6.0,
+    "ridge": 12.0,
+    "half_life": 1536,
+    "refit_period": 16,
+    "second_harmonic": true,
+    "interactions": true
+  },
+  "submission": {
+    "author": "Yihao WANG",
+    "contact_or_repo": "https://github.com/WangYihao-Nik",
+    "library_versions": {
+      "numpy": "2.4.6",
+      "python": "3.14.6"
+    },
+    "dataset_revision": "StreamArena v2 source builder at fd168cfa46280bf926e7a657cb54b06e15890ebc",
+    "notes": "Original row order. No timestamp input. The first lag group supplies the observed anchor. Label feedback is delayed by the forecast horizon.",
+    "rows": 36449,
+    "horizon": 1,
+    "source_csv_sha256": "18bcd06f5f2b91fcb320603dd098758f7cc1265a2273b7abffc3652a7802a22e",
+    "target_mean_rmse": 44.81803252500133,
+    "target_mean_mae": 33.04390368325083,
+    "persistence_rmse": 9.655291881014298
+  }
+}
